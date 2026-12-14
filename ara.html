@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arama · Ekmek Dostları Forumu Arşivi</title>
+<meta name="description" content="Ekmek Dostları Forumu (ekmeksanati.info) 2009–2018 arşivi: ekmek yapma makinesi, ekşi maya, elde ekmek yapımı üzerine binlerce yazışma.">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="stil.css?v=3">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="./"><img src="logo.jpg" alt=""><span><b>Ekmek Dostları Forumu</b><small>ekmeksanati.info · 2009–2018 arşivi</small></span></a>
+<nav class="menu"><a href="ara.html">Ara</a><a href="videolar/">Videolar</a><a href="hakkinda.html">Hakkında</a><a href="https://ekmeksanati.com">ekmeksanati.com</a></nav>
+</div></header>
+<div class="notice"><div class="wrap">Bu sayfalar, Ekmek Dostlarının 2009–2018 yılları arasındaki yazışmalarının <b>salt okunur arşividir</b>; yeni mesaj yazılamaz. Güncel tarifler için <a href="https://ekmeksanati.com">ekmeksanati.com</a> ve Instagram'da <a href="https://www.instagram.com/ekmek.sanati/">@ekmek.sanati</a>.</div></div>
+<main class="wrap"><nav class="crumbs"><a href="./">Ana Sayfa</a> <span class="sep">›</span> <span>Arama</span></nav><h1>Konu başlıklarında ara</h1>
+<form class="qs" id="f"><input id="q" name="q" type="search" placeholder="ör. ekşi maya, Beko, çavdar, tam buğday" autofocus><button>Ara</button></form>
+<p class="meta" id="info">Aramalar konu başlıklarında ve konunun ilk mesajının başında yapılır. Türkçe harf farkı gözetilmez (ı/i, ş/s…).</p>
+<div id="res"></div>
+<script>
+const fold=s=>s.toLocaleLowerCase('tr').replace(/[ıi̇]/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/â/g,'a').replace(/î/g,'i').replace(/û/g,'u');
+const e=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D=null;
+async function run(q){
+  if(!D){D=await (await fetch('arama.json')).json();D.forEach(d=>d.f=fold(d[1]+' '+d[5]));}
+  const w=fold(q).split(/\s+/).filter(Boolean);const res=document.getElementById('res');
+  if(!w.length){res.innerHTML='';return;}
+  const hit=D.filter(d=>w.every(x=>d.f.includes(x)));
+  document.getElementById('info').textContent=hit.length+' konu bulundu.';
+  res.innerHTML=hit.slice(0,300).map(d=>'<div class="hit"><a href="t/'+d[0]+'/">'+e(d[1])+'</a><small>'+e(d[2])+' · '+d[3]+' · '+d[4]+' mesaj</small><p>'+e(d[5])+'…</p></div>').join('');
+}
+const p=new URLSearchParams(location.search).get('q');const qi=document.getElementById('q');
+if(p){qi.value=p;run(p);}
+document.getElementById('f').onsubmit=ev=>{ev.preventDefault();history.replaceState(null,'','?q='+encodeURIComponent(qi.value));run(qi.value);};
+</script></main>
+<footer><div class="wrap">© Ekmek Sanatı · Mesajların hakları yazarlarına aittir. Arşivdeki bir mesajınızın kaldırılmasını isterseniz Instagram'da <a href="https://www.instagram.com/ekmek.sanati/">@ekmek.sanati</a> hesabına yazabilirsiniz.</div></footer>
+</body></html>
