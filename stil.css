@@ -7,7 +7,7 @@ a{color:var(--accent)}a:hover{color:#5c2f0e}
 header.top{background:#3b2a1c;color:#fff}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
-.brand img{height:52px;width:auto;border-radius:6px;background:#fff}
+.brand img{height:62px;width:auto;border-radius:6px;background:#fff}
 .brand b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:1.35rem;letter-spacing:.2px}
 .brand small{display:block;color:#e8d3b6;font-size:.8rem}
 .menu a{color:#f5e6d0;text-decoration:none;margin-left:18px;font-size:.95rem}
